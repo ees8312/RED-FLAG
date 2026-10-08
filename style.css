@@ -1339,3 +1339,84 @@ footer {
 .auth-submit:hover {
     background: #d94b4b;
 }
+
+/* 모바일 화면 기본 설정 */
+@media screen and (max-width: 768px) {
+    html, body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    *, *::before, *::after {
+        box-sizing: border-box;
+    }
+
+    img, svg, video {
+        max-width: 100%;
+    }
+
+    h1 {
+        font-size: clamp(28px, 8vw, 40px);
+        line-height: 1.35;
+    }
+
+    p {
+        overflow-wrap: break-word;
+    }
+
+    button, input, textarea {
+        max-width: 100%;
+    }
+}
+
+/* 모바일 체키 크기 조정 */
+@media screen and (max-width: 768px) {
+    .hero-checky {
+        width: 300px;
+        height: 300px;
+        max-width: 100%;
+        margin: 0 auto;
+    }
+
+    .hero-checky::before {
+        width: 280px;
+        height: 240px;
+    }
+
+    .checky-orbit {
+        width: 290px;
+        height: 220px;
+    }
+}
+
+/* 모바일 기능 소개 배치 */
+@media screen and (max-width: 768px) {
+    .hero-features {
+        width: 100%;
+        max-width: 360px;
+        margin: 30px auto 0;
+        padding: 0 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+
+    .hero-feature {
+        width: 100%;
+        padding: 12px 0;
+        border-right: none;
+        border-bottom: 1px solid #e8e8e5;
+        gap: 12px;
+    }
+
+    .hero-feature:first-child {
+        padding-left: 0;
+    }
+
+    .hero-feature:last-child {
+        padding-right: 0;
+        border-bottom: none;
+    }
+}
