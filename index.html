@@ -2,14 +2,16 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+    
     <title>RED FLAG - AI 스미싱 탐지</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=mobile-checky-2">
 </head>
 
-<body>
+<body id="top">
 
     <!-- 상단 메뉴 -->
     <header>
@@ -94,7 +96,7 @@
 
 
     <!-- 오른쪽 AI 체키 영역 -->
-    <div class="hero-checky">
+    <div class="hero-checky" role="img" aria-label="빨간 깃발을 든 체키 캐릭터">
 
         <div class="checky-orbit"></div>
 
@@ -111,6 +113,8 @@
         <div class="floating-icon icon-security">✓</div>
 
         <div class="robot-checky">
+            <span class="robot-foot robot-foot-left" aria-hidden="true"></span>
+            <span class="robot-foot robot-foot-right" aria-hidden="true"></span>
 
             <div class="robot-face">
                 <span class="robot-eye left"></span>
@@ -338,6 +342,13 @@
 
     </div>
 </footer>
+<!-- 모바일 하단 내비게이션: 기존 페이지 섹션으로 이동 -->
+<nav class="mobile-bottom-nav" aria-label="모바일 메뉴">
+  <a href="#top" class="mobile-nav-item"><span aria-hidden="true">⌂</span><small>홈</small></a>
+  <a href="#analysis" class="mobile-nav-item"><span aria-hidden="true">▤</span><small>메시지 분석</small></a>
+  <a href="#how" class="mobile-nav-item"><span aria-hidden="true">◇</span><small>분석 방법</small></a>
+  <a href="#recent" class="mobile-nav-item"><span aria-hidden="true">▥</span><small>최근 분석</small></a>
+</nav>
 <!-- 회원가입 모달 -->
 <div id="signupModal" class="auth-modal hidden">
     <div class="auth-modal-box">
