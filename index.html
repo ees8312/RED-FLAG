@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RED FLAG - AI 스미싱 탐지</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- 상단 메뉴 -->
+    <header>
+        <div class="header-inner">
+
+            <div class="logo">
+                <span class="flag">⚑</span>
+                RED FLAG
+            </div>
+
+            <nav>
+                <a href="#analysis">메시지 분석</a>
+                <a href="#how">분석 방법</a>
+                <a href="#recent">최근 분석</a>
+            </nav>
+
+            <div class="account">
+                <button class="login-btn">로그인</button>
+                <button class="join-btn">회원가입</button>
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- 메인 소개 -->
+    <main>
+
+        <section class="hero">
+
+    <!-- 왼쪽 소개 영역 -->
+    <div class="hero-text">
+
+        <span class="small-title">
+            AI 기반 스미싱 · 사기 메시지 탐지
+        </span>
+
+        <h1>
+            수상한 메시지,<br>
+            <span>체키가 확인해드릴게요!</span>
+        </h1>
+
+        <p>
+            받은 문자나 메시지가 의심된다면<br>
+            RED FLAG에서 간단하게 확인해보세요.
+        </p>
+
+        <a href="#analysis" class="start-btn">
+            지금 분석하기 <span class="btn-arrow">→</span>
+        </a>
+
+        <!-- 주요 기능 -->
+        <div class="hero-features">
+
+            <div class="hero-feature">
+                <span class="feature-icon">💬</span>
+                <div>
+                    <strong>스미싱 탐지</strong>
+                    <p>의심 링크·문구 분석</p>
+                </div>
+            </div>
+
+            <div class="hero-feature">
+                <span class="feature-icon">✓</span>
+                <div>
+                    <strong>사기 유형 분석</strong>
+                    <p>AI가 유형을 분류</p>
+                </div>
+            </div>
+
+            <div class="hero-feature">
+                <span class="feature-icon">▤</span>
+                <div>
+                    <strong>대처 방법 안내</strong>
+                    <p>안전한 대응 방법 제공</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- 오른쪽 AI 체키 영역 -->
+    <div class="hero-checky">
+
+        <div class="checky-orbit"></div>
+
+        <div class="ai-status">
+            <strong>AI CHECK</strong>
+            <span>분석 준비 완료</span>
+        </div>
+
+        <div class="floating-icon icon-link">
+            <span>⌁</span>
+
+        </div>
+        <div class="floating-icon icon-message">✉</div>
+        <div class="floating-icon icon-security">✓</div>
+
+        <div class="robot-checky">
+
+            <div class="robot-face">
+                <span class="robot-eye left"></span>
+                <span class="robot-eye right"></span>
+                <span class="robot-mouth"></span>
+            </div>
+
+            <div class="robot-side"></div>
+
+            <div class="robot-flag">
+                <span class="flag-pole"></span>
+                <span class="flag-shape"></span>
+            </div>
+
+        </div>
+
+        <p class="checky-name">체키 Checky</p>
+
+    </div>
+
+</section>
+
+
+        <!-- 메시지 분석 -->
+        <section class="analysis-section" id="analysis">
+
+            <div class="section-title">
+                <h2>의심되는 메시지를 확인해보세요</h2>
+                <p>텍스트를 직접 입력하거나 캡처 이미지를 올릴 수 있어요.</p>
+            </div>
+
+
+            <div class="analysis-box">
+
+                <div class="tabs">
+
+                    <button class="tab active" id="textTab">
+                        텍스트 입력
+                    </button>
+
+                    <button class="tab" id="imageTab">
+                        이미지 업로드
+                    </button>
+
+                </div>
+
+
+                <!-- 텍스트 입력 -->
+                <div id="textAreaBox">
+
+                    <textarea
+                        id="messageInput"
+                        placeholder="분석하고 싶은 문자 또는 메시지를 입력해주세요."
+                    ></textarea>
+
+                </div>
+
+
+                <!-- 이미지 업로드 -->
+                <div id="imageAreaBox" class="hidden">
+
+                    <label class="upload-box">
+
+                        <input
+                            type="file"
+                            id="imageInput"
+                            accept="image/*"
+                        >
+
+                        <span class="upload-icon">＋</span>
+
+                        <strong>메시지 캡처 이미지 업로드</strong>
+
+                        <small>
+                            JPG, PNG 등의 이미지를 선택해주세요.
+                        </small>
+
+                    </label>
+
+                </div>
+
+
+                <button class="analyze-btn" id="analyzeBtn">
+                    🔍 AI 분석하기
+                </button>
+                <div id="resultBox" class="result-box hidden">
+                <div class="result-header">
+                <span>🚩 RED FLAG AI 분석 결과</span>
+    </div>
+
+    <div id="resultContent" class="result-content">
+    </div>
+</div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 분석 방법 -->
+        <section class="how-section" id="how">
+
+            <div class="section-title">
+
+                <span class="checky-label">
+                    CHECKY
+                </span>
+
+                <h2>체키는 이렇게 분석해요!</h2>
+
+                <p>
+                    입력한 메시지를 AI가 단계별로 확인합니다.
+                </p>
+
+            </div>
+
+
+            <div class="steps">
+
+                <div class="step">
+                    <div class="step-number">01</div>
+                    <div class="step-icon">📄</div>
+                    <h3>텍스트 추출</h3>
+                    <p>OCR</p>
+                </div>
+
+                <div class="arrow">→</div>
+
+                <div class="step">
+                    <div class="step-number">02</div>
+                    <div class="step-icon">🔎</div>
+                    <h3>의심 키워드</h3>
+                    <p>탐지</p>
+                </div>
+
+                <div class="arrow">→</div>
+
+                <div class="step">
+                    <div class="step-number">03</div>
+                    <div class="step-icon">💬</div>
+                    <h3>문맥 분석</h3>
+                    <p>Gemini API</p>
+                </div>
+
+                <div class="arrow">→</div>
+
+                <div class="step">
+                    <div class="step-number">04</div>
+                    <div class="step-icon">🚨</div>
+                    <h3>사기 유형</h3>
+                    <p>분류</p>
+                </div>
+
+                <div class="arrow">→</div>
+
+                <div class="step">
+                    <div class="step-number">05</div>
+                    <div class="step-icon">📊</div>
+                    <h3>위험도</h3>
+                    <p>계산</p>
+                </div>
+
+                <div class="arrow">→</div>
+
+                <div class="step">
+                    <div class="step-number">06</div>
+                    <div class="step-icon">🛡️</div>
+                    <h3>대처 방법</h3>
+                    <p>제공</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 최근 분석 사례 -->
+        <section class="bottom-section" id="recent">
+
+            <div class="recent-box">
+
+                <h2>최근 분석 사례</h2>
+
+                <div id="recentList"></div>
+
+            </div>
+
+
+            <!-- 안전 안내 -->
+            <div class="safety-box">
+
+                <div class="safety-icon">🛡️</div>
+
+                <div>
+                    <h2>잠깐! 의심되는 링크는 누르지 마세요.</h2>
+
+                    <p>
+                        개인정보나 금융정보를 요구하는 메시지는
+                        먼저 확인하는 것이 안전합니다.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- 하단 -->
+    <!-- 하단 -->
+<footer>
+    <div class="footer-inner">
+
+        <div class="footer-left">
+            <div class="footer-logo">🚩 RED FLAG</div>
+            <p>AI 기반 스미싱 · 사기 메시지 탐지 시스템</p>
+        </div>
+
+        <div class="footer-right">
+            <span>Powered by Gemini API</span>
+            <span class="footer-divider">|</span>
+            <span>© 2026 RED FLAG</span>
+        </div>
+
+    </div>
+</footer>
+<!-- 회원가입 모달 -->
+<div id="signupModal" class="auth-modal hidden">
+    <div class="auth-modal-box">
+
+        <button id="signupClose" class="auth-close">×</button>
+
+        <h2>RED FLAG 회원가입</h2>
+
+        <p class="auth-description">
+            계정을 만들고 분석 기록을 안전하게 관리하세요.
+        </p>
+
+        <div class="auth-input-group">
+            <label>이메일</label>
+            <input
+                type="email"
+                id="signupEmail"
+                placeholder="example@email.com"
+            >
+        </div>
+
+        <div class="auth-input-group">
+            <label>비밀번호</label>
+            <input
+                type="password"
+                id="signupPassword"
+                placeholder="비밀번호 6자 이상"
+            >
+        </div>
+
+        <div class="auth-input-group">
+            <label>비밀번호 확인</label>
+            <input
+                type="password"
+                id="signupPasswordCheck"
+                placeholder="비밀번호를 다시 입력해주세요"
+            >
+        </div>
+
+        <button id="signupSubmit" class="auth-submit">
+            회원가입
+        </button>
+
+    </div>
+</div>
+
+<!-- 로그인 모달 -->
+<div id="loginModal" class="auth-modal hidden">
+    <div class="auth-modal-box">
+
+        <button id="loginClose" class="auth-close">×</button>
+
+        <h2>RED FLAG 로그인</h2>
+
+        <p class="auth-description">
+            로그인하고 나의 분석 기록을 확인하세요.
+        </p>
+
+        <div class="auth-input-group">
+            <label>이메일</label>
+            <input
+                type="email"
+                id="loginEmail"
+                placeholder="example@email.com"
+            >
+        </div>
+
+        <div class="auth-input-group">
+            <label>비밀번호</label>
+            <input
+                type="password"
+                id="loginPassword"
+                placeholder="비밀번호를 입력해주세요"
+            >
+        </div>
+
+        <button id="loginSubmit" class="auth-submit">
+            로그인
+        </button>
+
+    </div>
+</div>
+
+
+<script type="module" src="script.js"></script>
+
+</body>
+</html>
