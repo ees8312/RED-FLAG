@@ -44,6 +44,25 @@ const imageBox = document.getElementById("imageAreaBox");
 
 const messageInput = document.getElementById("messageInput");
 const imageInput = document.getElementById("imageInput");
+const imagePreview = document.getElementById("imagePreview");
+imageInput.addEventListener("change", function () {
+    const file = imageInput.files[0];
+
+    if (!file) {
+        imagePreview.style.display = "none";
+        imagePreview.removeAttribute("src");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function (e) {
+        imagePreview.src = e.target.result;
+        imagePreview.style.display = "block";
+    };
+
+    reader.readAsDataURL(file);
+});
 
 const analyzeBtn = document.getElementById("analyzeBtn");
 
