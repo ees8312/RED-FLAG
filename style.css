@@ -98,7 +98,7 @@ header {
 
 .header-inner {
 
-    max-width: 1180px;
+    max-width: 1400px;
 
     height: 75px;
 
@@ -236,7 +236,7 @@ nav a:hover {
 
 .hero {
 
-    max-width: 1180px;
+    max-width: 1250px;
 
     min-height: 590px;
 
@@ -250,13 +250,13 @@ nav a:hover {
 
     display: flex;
 
-    justify-content: space-between;
+    justify-content: center;
 
     align-items: center;
 
 
 
-    gap: 55px;
+    gap: 35px;
 
 }
 
@@ -1218,7 +1218,7 @@ nav a:hover {
 
 .analysis-box {
 
-    max-width: 850px;
+    max-width: 1000px;
 
 
 
@@ -2000,11 +2000,11 @@ footer {
 
     align-items: center;
 
-    gap: 24px;
+    gap: 16px;
 
 
 
-    padding: 26px;
+    padding: 16px;
 
 
 
@@ -2018,11 +2018,11 @@ footer {
 
 .risk-score {
 
-    min-width: 120px;
+    min-width: 100px;
 
 
 
-    font-size: 52px;
+    font-size: 42px;
 
     font-weight: 900;
 
@@ -2148,14 +2148,12 @@ footer {
 
 .result-card {
 
-    margin-top: 14px;
-
-    padding: 21px 22px;
+    margin-top: 10px;
+    padding: 14px 16px;
 
 
 
     background: #fafaf8;
-
 
 
     border: 1px solid #eeeeee;
@@ -2651,4 +2649,45 @@ footer {
 @media (max-width: 360px) {
   .hero-checky { right: -5px; transform: scale(.87); transform-origin: top right; }
   .hero h1 { padding-right: 50px; font-size: 26px; }
+}
+
+/* ==============================
+   로그인 / 회원가입 성공창
+============================== */
+
+.success-modal-box {
+    max-width: 380px;
+    padding: 38px 32px 32px;
+    text-align: center;
+}
+
+.success-icon {
+    width: 66px;
+    height: 66px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: #fff0f0;
+    color: #e45757;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    font-weight: 700;
+}
+
+.success-modal-box h2 {
+    margin-bottom: 12px;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.success-modal-box {
+    max-width: 380px;
+    padding: 30px 32px 28px;
+    text-align: center;
+}
+
+.success-modal-box .auth-submit {
+    width: 100%;
+    margin-top: 0;
 }

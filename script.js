@@ -50,10 +50,12 @@ const analyzeBtn = document.getElementById("analyzeBtn");
 const resultBox = document.getElementById("resultBox");
 const resultContent = document.getElementById("resultContent");
 
-const recentAnalysisBtn = document.querySelector('a[href="#recent"]');
+const recentAnalysisBtns = document.querySelectorAll('a[href="#recent"]');
 
-recentAnalysisBtn.addEventListener("click", function () {
-    loadRecentAnalyses();
+recentAnalysisBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+        loadRecentAnalyses();
+    });
 });
 
 let mode = "text";
@@ -333,65 +335,58 @@ const signupPassword = document.getElementById("signupPassword");
 const signupPasswordCheck = document.getElementById("signupPasswordCheck");
 const signupSubmit = document.getElementById("signupSubmit");
 
-signupSubmit.onclick = async function () {
 
+signupSubmit.onclick = async function () {
     const email = signupEmail.value.trim();
     const password = signupPassword.value;
     const passwordCheck = signupPasswordCheck.value;
 
-    // 입력 확인
-    if (email === "" || password === "" || passwordCheck === "") {
-        alert("이메일과 비밀번호를 모두 입력해주세요.");
+    if (!email || !password || !passwordCheck) {
+        showNotice("입력하지 않은 항목이 있어요", "이메일과 비밀번호를 모두 입력해 주세요.", "error");
         return;
     }
 
-    // 비밀번호 길이 확인
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showNotice("이메일을 확인해 주세요", "올바른 이메일 주소를 입력해 주세요.", "error");
+        return;
+    }
+
     if (password.length < 6) {
-        alert("비밀번호는 6자 이상 입력해주세요.");
+        showNotice("비밀번호가 너무 짧아요", "비밀번호는 6자 이상 입력해 주세요.", "error");
         return;
     }
 
-    // 비밀번호 일치 확인
     if (password !== passwordCheck) {
-        alert("비밀번호가 일치하지 않습니다.");
+        showNotice("비밀번호가 일치하지 않아요", "입력한 비밀번호를 다시 확인해 주세요.", "error");
         return;
     }
 
     try {
+        await createUserWithEmailAndPassword(auth, email, password);
 
-        await createUserWithEmailAndPassword(
-            auth,
-            email,
-            password
-        );
-
-        alert("RED FLAG 회원가입이 완료되었습니다!");
-
-        // 회원가입 창 닫기
         signupModal.classList.add("hidden");
 
-        // 입력창 비우기
         signupEmail.value = "";
         signupPassword.value = "";
         signupPasswordCheck.value = "";
 
-    } catch (error) {
+        showNotice("회원가입 완료!", "체키와 함께 시작해 보세요.");
 
+    } catch (error) {
         console.error(error);
 
         if (error.code === "auth/email-already-in-use") {
-            alert("이미 가입된 이메일입니다.");
+            showNotice("이미 가입된 이메일이에요", "다른 이메일로 가입하거나 로그인해 주세요.", "error");
         } else if (error.code === "auth/invalid-email") {
-            alert("이메일 형식이 올바르지 않습니다.");
+            showNotice("이메일을 확인해 주세요", "올바른 이메일 주소를 입력해 주세요.", "error");
         } else if (error.code === "auth/weak-password") {
-            alert("비밀번호를 더 안전하게 입력해주세요.");
+            showNotice("비밀번호를 확인해 주세요", "더 안전한 비밀번호를 입력해 주세요.", "error");
         } else {
-            alert("회원가입 중 오류가 발생했습니다.\n" + error.message);
+            showNotice("회원가입 오류", "회원가입 중 문제가 발생했어요. 잠시 후 다시 시도해 주세요.", "error");
         }
-
     }
-
 };
+
 
 // ==============================
 // 로그인
@@ -435,20 +430,27 @@ loginSubmit.onclick = async function () {
     const password = loginPassword.value;
 
     if (email === "" || password === "") {
-        alert("이메일과 비밀번호를 입력해주세요.");
+        showNotice(
+    "입력하지 않은 항목이 있어요",
+    "이메일과 비밀번호를 모두 입력해 주세요.",
+    "error"
+);
         return;
     }
 
     try {
-
         const userCredential = await signInWithEmailAndPassword(
             auth,
             email,
             password
         );
 
-        alert("RED FLAG 로그인에 성공했습니다!");
+        loginModal.classList.add("hidden");
 
+        showNotice(
+        "로그인 성공!",
+        "체키와 함께 안전하게 메시지를 확인해 보세요."
+        );
         console.log(
             "로그인 사용자:",
             userCredential.user.email
@@ -468,9 +470,17 @@ loginSubmit.onclick = async function () {
             error.code === "auth/wrong-password" ||
             error.code === "auth/user-not-found"
         ) {
-            alert("이메일 또는 비밀번호가 올바르지 않습니다.");
+            showNotice(
+            "로그인 정보를 확인해 주세요",
+            "이메일 또는 비밀번호가 올바르지 않습니다.",
+             "error"
+            );
         } else {
-            alert("로그인 중 오류가 발생했습니다.\n" + error.message);
+            showNotice(
+        "로그인 오류",
+        "로그인 중 문제가 발생했어요. 잠시 후 다시 시도해 주세요.",
+        "error"
+       );
         }
 
     }
@@ -495,7 +505,12 @@ onAuthStateChanged(auth, (user) => {
 
                 await signOut(auth);
 
-                alert("로그아웃되었습니다.");
+                document.getElementById("successTitle").innerText = "로그아웃 완료!";
+
+               document.getElementById("successMessage").innerText =
+               "안전하게 로그아웃되었어요. 다음에 또 만나요!";
+
+               document.getElementById("successModal").classList.remove("hidden");
 
             } catch (error) {
 
@@ -711,3 +726,34 @@ function showRecentAnalysisDetail(analysis) {
         block: "start"
     });
 }
+
+
+/* ==============================
+   RED FLAG 공통 알림창
+============================== */
+
+const successModal = document.getElementById("successModal");
+const successConfirm = document.getElementById("successConfirm");
+
+function showNotice(title, message, type = "success") {
+    document.getElementById("successTitle").innerText = title;
+    document.getElementById("successMessage").innerText = message;
+
+    const icon = successModal.querySelector(".success-icon");
+
+    icon.innerText = type === "success" ? "✓" : "!";
+    icon.style.color = type === "success" ? "#e45757" : "#d97706";
+    icon.style.background = type === "success" ? "#fff0f0" : "#fff4e5";
+
+    successModal.classList.remove("hidden");
+}
+
+successConfirm.onclick = function () {
+    successModal.classList.add("hidden");
+};
+
+successModal.onclick = function (event) {
+    if (event.target === successModal) {
+        successModal.classList.add("hidden");
+    }
+};

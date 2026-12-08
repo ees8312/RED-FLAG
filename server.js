@@ -151,7 +151,7 @@ riskScore는 반드시 0부터 100 사이의 숫자로 작성해.
         });
     }
 });
-
+ 
 // 서버 실행
 app.listen(PORT, () => {
     console.log(`RED FLAG 서버 실행 중: http://localhost:${PORT}`);
